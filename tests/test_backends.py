@@ -64,6 +64,12 @@ class KeywordFilterBackendTest(TestCase):
         result = backend.filter_entries(entries, self.feed)
         self.assertEqual(result, entries)
 
+    def test_explicit_none_title_and_summary_do_not_crash(self):
+        backend = self._make_backend(["python"])
+        entries = [make_entry(title=None, summary=None), make_entry(title="Python news", summary=None)]
+        result = backend.filter_entries(entries, self.feed)
+        self.assertEqual(result, [entries[1]])
+
     def test_empty_keywords_accepts_all(self):
         backend = self._make_backend([])
         entries = [make_entry("Anything"), make_entry("Something else")]

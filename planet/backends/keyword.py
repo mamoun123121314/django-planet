@@ -16,7 +16,9 @@ class KeywordFilterBackend(BasePostFilterBackend):
 
         accepted = []
         for entry in entries:
-            text = (getattr(entry, "title", "") + " " + getattr(entry, "summary", "")).lower()
+            title = getattr(entry, "title", "") or ""
+            summary = getattr(entry, "summary", "") or ""
+            text = (title + " " + summary).lower()
             if any(kw in text for kw in self.keywords):
                 accepted.append(entry)
             else:
