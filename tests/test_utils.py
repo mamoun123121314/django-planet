@@ -87,8 +87,9 @@ class NormalizeLanguageTest(SimpleTestCase):
     def test_plain_language_unchanged(self):
         self.assertEqual(normalize_language("es"), "es")
 
-    def test_case_is_preserved_not_lowercased(self):
-        self.assertEqual(normalize_language("EN_us"), "EN_us")  # only "-" separates, not "_"
+    def test_underscore_locales_and_case_are_normalized(self):
+        self.assertEqual(normalize_language("EN_us"), "en")
+        self.assertEqual(normalize_language("en_US"), "en")
         self.assertEqual(normalize_language("pt-BR"), "pt")
 
     def test_empty_string_stays_empty(self):

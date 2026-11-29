@@ -61,4 +61,4 @@ def normalize_language(value):
     if value is None:
         return
 
-    return value.split("-")[0]
+    return value.replace("_", "-").split("-")[0].lower()
